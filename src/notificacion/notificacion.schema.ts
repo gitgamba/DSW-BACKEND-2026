@@ -6,4 +6,8 @@ export const misNotificacionesSchema = z.object({
   noLeidas: z.enum(['true', 'false']).optional(),
 });
 
+export const marcarLeidasSchema = z.object({
+  ids: z.array(z.int32().positive()).nonempty(),
+});
+
 export type MisNotificacionesFiltros = z.infer<typeof misNotificacionesSchema>;
