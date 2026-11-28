@@ -284,6 +284,7 @@ Tampoco deja borrar ni pasar a otro tipo al **último administrador** (`409`), p
 | PATCH | `/api/movimientos/:id/realizado` | todos (Operador: solo los suyos) | `{ "fechaRealizado": "2026-11-10", "horaRealizado": "15:20" }` (opcionales: por defecto, ahora) |
 | DELETE | `/api/movimientos/:id` | Administrador, Supervisor | |
 | GET | `/api/notificaciones/mias?noLeidas=true` | cualquier usuario logueado | |
+| PATCH | `/api/notificaciones/mias/leidas` | cualquier usuario logueado, solo sus avisos | `{ "ids": [1, 2] }` |
 | PATCH | `/api/notificaciones/:id/leida` | el dueño | |
 
 Fechas en formato `AAAA-MM-DD` y horas en `HH:mm`.
@@ -320,6 +321,7 @@ Fechas en formato `AAAA-MM-DD` y horas en `HH:mm`.
 
 - Al asignar o reasignar un movimiento se crea su notificación, en la misma transacción que la asignación: *"Te asignaron el check-in del inmueble 5 (San Martín 123, Rosario) el 10/11/2026 a las 15:00"*.
 - Hay una por movimiento y su dueño es el operador asignado. Al reasignar, la notificación pasa al nuevo y vuelve a quedar sin leer; el anterior deja de verla. Al desasignar, se borra.
+- El marcado en lote devuelve `204`. Solo modifica los avisos propios pendientes de lectura incluidos en la lista; se puede reintentar el mismo lote.
 
 La contraseña se guarda hasheada con bcrypt y nunca aparece en las respuestas.
 
