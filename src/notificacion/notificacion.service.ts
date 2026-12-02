@@ -25,3 +25,20 @@ export async function marcarLeida(id: number, usuarioId: number) {
   }
   return prisma.notificacion.update({ where: { id }, data: { leida: true } });
 }
+
+export async function marcarLeidas(usuarioId: number, ids: number[]) {
+  // SQL Server limita los parámetros por consulta. Los grupos se guardan en una transacción.
+  const tamanioGrupo = 1000;
+  const operaciones = [];
+  for (let inicio = 0; inicio < ids.length; inicio += tamanioGrupo) {
+    operaciones.push(prisma.notificacion.updateMany({
+      where: {
+        id: { in: ids.slice(inicio, inicio + tamanioGrupo) },
+        movimiento: { usuarioId },
+        leida: false,
+      },
+      data: { leida: true },
+    }));
+  }
+  await prisma.$transaction(operaciones);
+}
